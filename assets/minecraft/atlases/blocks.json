@@ -55,4 +55,5 @@
     {"type":"single","resource":"networks:vanilla/ntw_expansion_advanced_line_transfer_vanilla_grabber"},
     {"type":"single","resource":"networks:vanilla/ntw_expansion_advanced_line_transfer_vanilla_pusher"},
     {"type":"single","resource":"networks:vanilla/ntw_expansion_advanced_line_transfer_vanilla_plus_grabber"},
-    {"type":"single","resource":"networks:vanilla/ntw_expansion_advanced_line_transfer_vanilla_plus_pusher"}]}
+    {"type":"single","resource":"networks:vanilla/ntw_expansion_advanced_line_transfer_vanilla_plus_pusher"},
+    {"type":"single","resource":"networks:network_item/ntw_optic_glass"}]}

@@ -1,0 +1,14 @@
+{
+  "base": "glass",
+  "generated": true,
+  "entries": [
+    {
+      "id": "NTW_OPTIC_GLASS",
+      "model": "networks:network_item/ntw_optic_glass"
+    }
+  ],
+  "tail": {
+    "type": "model",
+    "model": "block/glass"
+  }
+}
