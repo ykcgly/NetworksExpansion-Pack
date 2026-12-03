@@ -1,0 +1,14 @@
+{
+  "base": "gray_terracotta",
+  "generated": true,
+  "entries": [
+    {
+      "id": "NTW_QUANTUM_STORAGE_3",
+      "model": "networks:quantum_storage/ntw_quantum_storage_3"
+    }
+  ],
+  "tail": {
+    "type": "model",
+    "model": "block/gray_terracotta"
+  }
+}

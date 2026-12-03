@@ -1,0 +1,14 @@
+{
+  "base": "magenta_terracotta",
+  "generated": true,
+  "entries": [
+    {
+      "id": "NTW_QUANTUM_STORAGE_7",
+      "model": "networks:quantum_storage/ntw_quantum_storage_7"
+    }
+  ],
+  "tail": {
+    "type": "model",
+    "model": "block/magenta_terracotta"
+  }
+}

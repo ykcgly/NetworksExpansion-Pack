@@ -1,0 +1,20 @@
+{
+  "model": {
+    "type": "minecraft:condition",
+    "property": "minecraft:component",
+    "predicate": "minecraft:custom_data",
+    "value": {
+      "PublicBukkitValues": {
+        "slimefun:slimefun_item": "NTW_QUANTUM_STORAGE_2"
+      }
+    },
+    "on_false": {
+      "type": "model",
+      "model": "block/light_gray_terracotta"
+    },
+    "on_true": {
+      "type": "model",
+      "model": "networks:quantum_storage/ntw_quantum_storage_2"
+    }
+  }
+}

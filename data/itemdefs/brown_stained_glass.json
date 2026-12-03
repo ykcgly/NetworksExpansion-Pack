@@ -1,0 +1,22 @@
+{
+  "base": "brown_stained_glass",
+  "generated": true,
+  "entries": [
+    {
+      "id": "NTW_PUSHER",
+      "model": "networks:item/ntw_pusher"
+    },
+    {
+      "id": "NTW_MOREPUSHER",
+      "model": "networks:item/ntw_morepusher"
+    },
+    {
+      "id": "NTW_BESTPUSHER",
+      "model": "networks:item/ntw_bestpusher"
+    }
+  ],
+  "tail": {
+    "type": "model",
+    "model": "block/brown_stained_glass"
+  }
+}

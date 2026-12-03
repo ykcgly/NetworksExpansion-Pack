@@ -1,0 +1,21 @@
+{
+  "sources":[
+    {"type":"single","resource":"networks:item/ntw_grabber"},
+    {"type":"single","resource":"networks:item/ntw_pusher"},
+    {"type":"single","resource":"networks:item/ntw_morepusher"},
+    {"type":"single","resource":"networks:item/ntw_bestpusher"},
+    {"type":"single","resource":"networks:quantum_storage/ntw_quantum_storage_0"},
+    {"type":"single","resource":"networks:quantum_storage/ntw_quantum_storage_9"},
+    {"type":"single","resource":"networks:quantum_storage/ntw_quantum_storage_10"},
+    {"type":"single","resource":"networks:quantum_storage/ntw_quantum_storage_1"},
+    {"type":"single","resource":"networks:quantum_storage/ntw_quantum_storage_2"},
+    {"type":"single","resource":"networks:quantum_storage/ntw_quantum_storage_3"},
+    {"type":"single","resource":"networks:quantum_storage/ntw_quantum_storage_4"},
+    {"type":"single","resource":"networks:quantum_storage/ntw_quantum_storage_5"},
+    {"type":"single","resource":"networks:quantum_storage/ntw_quantum_storage_6"},
+    {"type":"single","resource":"networks:quantum_storage/ntw_quantum_storage_7"},
+    {"type":"single","resource":"networks:quantum_storage/ntw_quantum_storage_8"},
+    {"type":"single","resource":"networks:quantum_storage/ntw_quantum_storage_11"},
+    {"type":"single","resource":"networks:quantum_storage/ntw_quantum_storage_12"},
+    {"type":"single","resource":"networks:quantum_storage/ntw_quantum_storage_13"},
+    {"type":"single","resource":"networks:quantum_storage/ntw_quantum_storage_14"}]}

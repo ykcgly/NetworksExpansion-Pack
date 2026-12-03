@@ -1,0 +1,14 @@
+{
+  "base": "magenta_stained_glass",
+  "generated": true,
+  "entries": [
+    {
+      "id": "NTW_GRABBER",
+      "model": "networks:item/ntw_grabber"
+    }
+  ],
+  "tail": {
+    "type": "model",
+    "model": "block/magenta_stained_glass"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "model": {
+    "type": "minecraft:condition",
+    "property": "minecraft:component",
+    "predicate": "minecraft:custom_data",
+    "value": {
+      "PublicBukkitValues": {
+        "slimefun:slimefun_item": "NTW_PUSHER"
+      }
+    },
+    "on_false": {
+      "type": "minecraft:condition",
+      "property": "minecraft:component",
+      "predicate": "minecraft:custom_data",
+      "value": {
+        "PublicBukkitValues": {
+          "slimefun:slimefun_item": "NTW_MOREPUSHER"
+        }
+      },
+      "on_false": {
+        "type": "minecraft:condition",
+        "property": "minecraft:component",
+        "predicate": "minecraft:custom_data",
+        "value": {
+          "PublicBukkitValues": {
+            "slimefun:slimefun_item": "NTW_BESTPUSHER"
+          }
+        },
+        "on_false": {
+          "type": "model",
+          "model": "block/brown_stained_glass"
+        },
+        "on_true": {
+          "type": "model",
+          "model": "networks:item/ntw_bestpusher"
+        }
+      },
+      "on_true": {
+        "type": "model",
+        "model": "networks:item/ntw_morepusher"
+      }
+    },
+    "on_true": {
+      "type": "model",
+      "model": "networks:item/ntw_pusher"
+    }
+  }
+}
