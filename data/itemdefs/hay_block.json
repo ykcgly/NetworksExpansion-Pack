@@ -1,0 +1,30 @@
+{
+  "base": "hay_block",
+  "generated": true,
+  "entries": [
+    {
+      "id": "NTW_EXPANSION_LINE_TRANSFER_GRABBER",
+      "model": "networks:expansion_line/ntw_expansion_line_transfer_grabber"
+    },
+    {
+      "id": "NTW_EXPANSION_LINE_TRANSFER_VANILLA_GRABBER",
+      "model": "networks:expansion_line/ntw_expansion_line_transfer_vanilla_grabber"
+    },
+    {
+      "id": "NTW_EXPANSION_ADVANCED_LINE_TRANSFER_GRABBER",
+      "model": "networks:expansion_advanced_line/ntw_expansion_advanced_line_transfer_grabber"
+    },
+    {
+      "id": "NTW_EXPANSION_TRANSFER_GRABBER",
+      "model": "networks:expansion/ntw_expansion_transfer_grabber"
+    },
+    {
+      "id": "NTW_EXPANSION_ADVANCED_TRANSFER_GRABBER",
+      "model": "networks:expansion/ntw_expansion_advanced_transfer_grabber"
+    }
+  ],
+  "tail": {
+    "type": "model",
+    "model": "block/hay_block"
+  }
+}

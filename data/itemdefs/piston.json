@@ -1,0 +1,22 @@
+{
+  "base": "piston",
+  "generated": true,
+  "entries": [
+    {
+      "id": "NTW_EXPANSION_LINE_TRANSFER",
+      "model": "networks:expansion_line/ntw_expansion_line_transfer"
+    },
+    {
+      "id": "NTW_EXPANSION_ADVANCED_LINE_TRANSFER",
+      "model": "networks:expansion_advanced_line/ntw_expansion_advanced_line_transfer"
+    },
+    {
+      "id": "NTW_EXPANSION_TRANSFER",
+      "model": "networks:expansion/ntw_expansion_transfer"
+    }
+  ],
+  "tail": {
+    "type": "model",
+    "model": "block/piston_inventory"
+  }
+}
