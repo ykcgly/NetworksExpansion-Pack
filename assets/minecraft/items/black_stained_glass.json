@@ -1,0 +1,20 @@
+{
+  "model": {
+    "type": "minecraft:condition",
+    "property": "minecraft:component",
+    "predicate": "minecraft:custom_data",
+    "value": {
+      "PublicBukkitValues": {
+        "slimefun:slimefun_item": "NTW_EXPANSION_ADVANCED_LINE_TRANSFER_VANILLA_PLUS_GRABBER"
+      }
+    },
+    "on_false": {
+      "type": "model",
+      "model": "block/black_stained_glass"
+    },
+    "on_true": {
+      "type": "model",
+      "model": "networks:vanilla/ntw_expansion_advanced_line_transfer_vanilla_plus_grabber"
+    }
+  }
+}

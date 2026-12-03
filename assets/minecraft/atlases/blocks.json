@@ -51,4 +51,8 @@
     {"type":"single","resource":"networks:expansion/ntw_expansion_advanced_transfer_grabber"},
     {"type":"single","resource":"networks:expansion/ntw_expansion_advanced_transfer_best_pusher"},
     {"type":"single","resource":"networks:expansion/ntw_expansion_advanced_transfer_pusher"},
-    {"type":"single","resource":"networks:expansion/ntw_expansion_advanced_transfer_more_pusher"}]}
+    {"type":"single","resource":"networks:expansion/ntw_expansion_advanced_transfer_more_pusher"},
+    {"type":"single","resource":"networks:vanilla/ntw_expansion_advanced_line_transfer_vanilla_grabber"},
+    {"type":"single","resource":"networks:vanilla/ntw_expansion_advanced_line_transfer_vanilla_pusher"},
+    {"type":"single","resource":"networks:vanilla/ntw_expansion_advanced_line_transfer_vanilla_plus_grabber"},
+    {"type":"single","resource":"networks:vanilla/ntw_expansion_advanced_line_transfer_vanilla_plus_pusher"}]}
