@@ -19,7 +19,7 @@
       },
       "on_false": {
         "type": "model",
-        "model": "block/waxed_copper_block"
+        "model": "block/copper_block"
       },
       "on_true": {
         "type": "model",

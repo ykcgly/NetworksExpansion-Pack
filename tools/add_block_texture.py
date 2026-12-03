@@ -72,6 +72,8 @@ SPECIAL_SUFFIXES = (
 TAIL_OVERRIDES = {
     "piston": "block/piston_inventory",
     "hopper": "item/hopper",
+    "sticky_piston": "block/sticky_piston_inventory",
+    "waxed_copper_block": "block/copper_block",
 }
 
 OVERLAY_DIRS = (

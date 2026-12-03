@@ -28,7 +28,7 @@
         },
         "on_false": {
           "type": "model",
-          "model": "block/sticky_piston"
+          "model": "block/sticky_piston_inventory"
         },
         "on_true": {
           "type": "model",

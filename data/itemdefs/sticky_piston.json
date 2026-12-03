@@ -17,6 +17,6 @@
   ],
   "tail": {
     "type": "model",
-    "model": "block/sticky_piston"
+    "model": "block/sticky_piston_inventory"
   }
 }

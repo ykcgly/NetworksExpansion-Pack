@@ -32,17 +32,17 @@
         },
         "on_true": {
           "type": "model",
-          "model": "networks:item/ntw_bestpusher"
+          "model": "networks:network_item/ntw_bestpusher"
         }
       },
       "on_true": {
         "type": "model",
-        "model": "networks:item/ntw_morepusher"
+        "model": "networks:network_item/ntw_morepusher"
       }
     },
     "on_true": {
       "type": "model",
-      "model": "networks:item/ntw_pusher"
+      "model": "networks:network_item/ntw_pusher"
     }
   }
 }

@@ -1,9 +1,9 @@
 {
   "sources":[
-    {"type":"single","resource":"networks:item/ntw_grabber"},
-    {"type":"single","resource":"networks:item/ntw_pusher"},
-    {"type":"single","resource":"networks:item/ntw_morepusher"},
-    {"type":"single","resource":"networks:item/ntw_bestpusher"},
+    {"type":"single","resource":"networks:network_item/ntw_grabber"},
+    {"type":"single","resource":"networks:network_item/ntw_pusher"},
+    {"type":"single","resource":"networks:network_item/ntw_morepusher"},
+    {"type":"single","resource":"networks:network_item/ntw_bestpusher"},
     {"type":"single","resource":"networks:quantum_storage/ntw_quantum_storage_0"},
     {"type":"single","resource":"networks:quantum_storage/ntw_quantum_storage_9"},
     {"type":"single","resource":"networks:quantum_storage/ntw_quantum_storage_10"},

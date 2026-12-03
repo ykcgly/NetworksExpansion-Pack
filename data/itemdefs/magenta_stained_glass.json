@@ -4,7 +4,7 @@
   "entries": [
     {
       "id": "NTW_GRABBER",
-      "model": "networks:item/ntw_grabber"
+      "model": "networks:network_item/ntw_grabber"
     }
   ],
   "tail": {

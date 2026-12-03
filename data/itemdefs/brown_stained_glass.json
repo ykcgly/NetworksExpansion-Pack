@@ -4,15 +4,15 @@
   "entries": [
     {
       "id": "NTW_PUSHER",
-      "model": "networks:item/ntw_pusher"
+      "model": "networks:network_item/ntw_pusher"
     },
     {
       "id": "NTW_MOREPUSHER",
-      "model": "networks:item/ntw_morepusher"
+      "model": "networks:network_item/ntw_morepusher"
     },
     {
       "id": "NTW_BESTPUSHER",
-      "model": "networks:item/ntw_bestpusher"
+      "model": "networks:network_item/ntw_bestpusher"
     }
   ],
   "tail": {

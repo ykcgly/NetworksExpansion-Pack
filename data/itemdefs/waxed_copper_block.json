@@ -13,6 +13,6 @@
   ],
   "tail": {
     "type": "model",
-    "model": "block/waxed_copper_block"
+    "model": "block/copper_block"
   }
 }

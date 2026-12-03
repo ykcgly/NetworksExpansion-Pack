@@ -14,7 +14,7 @@
     },
     "on_true": {
       "type": "model",
-      "model": "networks:item/ntw_grabber"
+      "model": "networks:network_item/ntw_grabber"
     }
   }
 }
