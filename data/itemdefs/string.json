@@ -1,0 +1,14 @@
+{
+  "base": "string",
+  "generated": true,
+  "entries": [
+    {
+      "id": "NTW_OPTIC_CABLE",
+      "model": "networks:network_item/ntw_optic_cable"
+    }
+  ],
+  "tail": {
+    "type": "model",
+    "model": "item/string"
+  }
+}
