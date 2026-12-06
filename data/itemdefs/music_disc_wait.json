@@ -1,0 +1,14 @@
+{
+  "base": "music_disc_wait",
+  "generated": true,
+  "entries": [
+    {
+      "id": "NTW_EXPANSION_VOID_CELL",
+      "model": "networks:expansion_cell/ntw_expansion_void_cell"
+    }
+  ],
+  "tail": {
+    "type": "model",
+    "model": "item/music_disc_wait"
+  }
+}

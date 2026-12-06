@@ -1,0 +1,14 @@
+{
+  "base": "lead",
+  "generated": true,
+  "entries": [
+    {
+      "id": "NTW_EXPANSION_CHAIN_MODULE_MULTI_DIRECTION",
+      "model": "networks:network_item/ntw_expansion_chain_module_multi_direction"
+    }
+  ],
+  "tail": {
+    "type": "model",
+    "model": "item/lead"
+  }
+}

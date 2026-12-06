@@ -1,0 +1,14 @@
+{
+  "base": "feather",
+  "generated": true,
+  "entries": [
+    {
+      "id": "NTW_EXPANSION_INFO_TOOL",
+      "model": "networks:network_item/ntw_expansion_info_tool"
+    }
+  ],
+  "tail": {
+    "type": "model",
+    "model": "item/feather"
+  }
+}

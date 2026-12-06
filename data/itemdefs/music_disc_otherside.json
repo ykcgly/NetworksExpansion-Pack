@@ -1,0 +1,14 @@
+{
+  "base": "music_disc_otherside",
+  "generated": true,
+  "entries": [
+    {
+      "id": "NTW_EXPANSION_CELL_INFINITY",
+      "model": "networks:expansion_cell/ntw_expansion_cell_infinity"
+    }
+  ],
+  "tail": {
+    "type": "model",
+    "model": "item/music_disc_otherside"
+  }
+}

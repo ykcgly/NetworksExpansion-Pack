@@ -1,0 +1,14 @@
+{
+  "base": "music_disc_strad",
+  "generated": true,
+  "entries": [
+    {
+      "id": "NTW_EXPANSION_CELL_10",
+      "model": "networks:expansion_cell/ntw_expansion_cell_10"
+    }
+  ],
+  "tail": {
+    "type": "model",
+    "model": "item/music_disc_strad"
+  }
+}

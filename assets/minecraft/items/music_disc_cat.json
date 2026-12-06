@@ -1,0 +1,20 @@
+{
+  "model": {
+    "type": "minecraft:condition",
+    "property": "minecraft:component",
+    "predicate": "minecraft:custom_data",
+    "value": {
+      "PublicBukkitValues": {
+        "slimefun:slimefun_item": "NTW_EXPANSION_CELL_3"
+      }
+    },
+    "on_false": {
+      "type": "model",
+      "model": "item/music_disc_cat"
+    },
+    "on_true": {
+      "type": "model",
+      "model": "networks:expansion_cell/ntw_expansion_cell_3"
+    }
+  }
+}

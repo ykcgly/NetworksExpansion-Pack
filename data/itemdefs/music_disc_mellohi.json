@@ -1,0 +1,14 @@
+{
+  "base": "music_disc_mellohi",
+  "generated": true,
+  "entries": [
+    {
+      "id": "NTW_EXPANSION_CELL_8",
+      "model": "networks:expansion_cell/ntw_expansion_cell_8"
+    }
+  ],
+  "tail": {
+    "type": "model",
+    "model": "item/music_disc_mellohi"
+  }
+}

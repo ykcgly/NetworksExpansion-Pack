@@ -11,19 +11,26 @@
     - 图集: assets/minecraft/atlases/blocks.json 里注册 single 源
 
 与通用脚本的区别：
-    * 只需要给出原版方块 id（如 dispenser / blast_furnace / chiseled_bookshelf），
-      脚本会自动创建 data/itemdefs/<base>.json 与 assets/minecraft/items/<base>.json；
-      已有 generated:true 的清单则直接追加条目并重建产物。
+    * 只需要给出原版基底 id，脚本会自动创建 data/itemdefs/<base>.json 与
+      assets/minecraft/items/<base>.json；已有 generated:true 的清单则直接追加条目并重建产物。
     * 每次都会把贴图注册进 blocks 图集（去重，不改动已有条目顺序）。
-    * 26.x 使用 minecraft:special 模型的方块（箱子、床、旗帜、潜影盒、头颅等）
-      会被拒绝，避免生成错误的 block/<id> tail。
+    * 可选原版基底类型（--kind / 交互菜单）：
+        block   方块模型 block/<id>（默认，含 piston / hopper 等例外）
+        item    物品模型 item/<id>
+        special 26.x 特殊模型，内置箱子/潜影盒/旗帜/床/头颅/conduit/装饰陶罐模板
+        vanilla 原版完整定义，从客户端 jar 提取 model 节点，保留 select/tints 等特性
+                （如 clock 的 64 帧表盘、firework_star 的染色）；可用 --jar 指定 jar
+        custom  自定义路径（需配合 --tail）
 
 用法（在任意目录执行均可，脚本自己定位材质包根目录）:
 
     python tools/add_block_texture.py                       # 交互式向导
     python tools/add_block_texture.py --base dispenser --addon slimefun --dir slimefun/items
-    python tools/add_block_texture.py --base piston --tail block/piston_inventory --addon slimefun --dir machines
-    python tools/add_block_texture.py --base chiseled_bookshelf --addon world_tast --dir item
+    python tools/add_block_texture.py --base piston --kind block --addon slimefun --dir machines
+    python tools/add_block_texture.py --base black_shulker_box --kind special --addon slimefun --dir items
+    python tools/add_block_texture.py --base ender_chest --kind special --addon world_tast --dir item
+    python tools/add_block_texture.py --base chiseled_bookshelf --kind custom \
+        --tail block/chiseled_bookshelf --addon world_tast --dir item
 
 图片放入 tools/import/，文件名 = Slimefun 物品 ID（大写字母/数字/下划线）。
 请在终端里运行本脚本（双击若无控制台会直接报错退出）。
@@ -38,6 +45,7 @@ import re
 import shutil
 import sys
 import traceback
+import zipfile
 from pathlib import Path
 
 # ----------------------------------------------------------------- 常量与路径 --
@@ -74,7 +82,158 @@ TAIL_OVERRIDES = {
     "hopper": "item/hopper",
     "sticky_piston": "block/sticky_piston_inventory",
     "waxed_copper_block": "block/copper_block",
+    "music_disc_11": "item/music_disc_11",
 }
+
+# 原版基底类型：block=方块模型 / item=物品模型 / special=26.x 特殊模型 /
+# vanilla=从原版 jar 提取完整模型定义（保留 select/tints 等特性） / custom=自定义路径
+BASE_KINDS = ("block", "item", "special", "vanilla", "custom")
+KIND_LABELS = {
+    "block": "方块模型 block/<id>",
+    "item": "物品模型 item/<id>",
+    "special": "26.x 特殊模型（箱子/潜影盒/旗帜/床/头颅等）",
+    "vanilla": "原版完整定义（从 jar 提取，保留 select/tints，如 clock/firework_star）",
+    "custom": "自定义模型路径（--tail）",
+}
+
+DYE_COLORS = (
+    "white", "orange", "magenta", "light_blue", "yellow", "lime", "pink", "gray",
+    "light_gray", "cyan", "purple", "blue", "brown", "green", "red", "black",
+)
+
+# 26.x special/composite 模板，取自原版 26.3 items/<id>.json 的 model 节点
+_SPECIAL_TRANSFORMS = {
+    "shulker": {
+        "left_rotation": [1.0, 0.0, 0.0, 0.0],
+        "right_rotation": [-0.0, -0.0, -0.0, 1.0],
+        "scale": [0.9995, 0.9995, 0.9995],
+        "translation": [0.5, 1.4995, 0.5],
+    },
+    "banner": {
+        "left_rotation": [0.0, -0.0, 0.0, 1.0],
+        "right_rotation": [0.0, 0.0, 0.0, 1.0],
+        "scale": [0.6666667, -0.6666667, -0.6666667],
+        "translation": [0.5, 0.0, 0.5],
+    },
+    "head": {
+        "left_rotation": [1.0, 0.0, 0.0, -0.0],
+        "right_rotation": [0.0, 0.0, 0.0, 1.0],
+        "scale": [1.0, 1.0, 1.0],
+        "translation": [0.5, 0.0, 0.5],
+    },
+    "bed_foot": {
+        "left_rotation": [0.0, 0.0, 0.0, 1.0],
+        "right_rotation": [0.0, 0.0, 0.0, 1.0],
+        "scale": [1.0, 1.0, 1.0],
+        "translation": [0.0, 0.0, 1.0],
+    },
+    "conduit": {
+        "left_rotation": [0.0, 0.0, 0.0, 1.0],
+        "right_rotation": [0.0, 0.0, 0.0, 1.0],
+        "scale": [1.0, 1.0, 1.0],
+        "translation": [0.5, 0.5, 0.5],
+    },
+}
+
+HEAD_KINDS = {
+    "player_head": ("player_head", None),
+    "zombie_head": ("head", "zombie"),
+    "skeleton_skull": ("head", "skeleton"),
+    "wither_skeleton_skull": ("head", "wither_skeleton"),
+    "creeper_head": ("head", "creeper"),
+    "dragon_head": ("head", "dragon"),
+    "piglin_head": ("head", "piglin"),
+}
+
+CHEST_TEXTURES = {
+    "chest": "normal",
+    "trapped_chest": "trapped",
+    "ender_chest": "ender",
+}
+
+
+def special_tail(base: str) -> dict | None:
+    """按原版 id 返回 26.x 的 special/composite tail；无内置模板时返回 None。"""
+    if base in CHEST_TEXTURES:
+        return {
+            "type": "minecraft:special",
+            "base": f"minecraft:item/{base}",
+            "model": {
+                "type": "minecraft:chest",
+                "texture": f"minecraft:{CHEST_TEXTURES[base]}",
+            },
+        }
+
+    if base.endswith("_shulker_box"):
+        color = base[: -len("_shulker_box")]
+        if color in DYE_COLORS:
+            return {
+                "type": "minecraft:special",
+                "base": f"minecraft:item/{base}",
+                "model": {
+                    "type": "minecraft:shulker_box",
+                    "texture": f"minecraft:shulker_{color}",
+                },
+                "transformation": _SPECIAL_TRANSFORMS["shulker"],
+            }
+
+    if base.endswith("_banner"):
+        color = base[: -len("_banner")]
+        if color in DYE_COLORS:
+            return {
+                "type": "minecraft:special",
+                "base": "minecraft:item/template_banner",
+                "model": {"type": "minecraft:banner", "color": color},
+                "transformation": _SPECIAL_TRANSFORMS["banner"],
+            }
+
+    if base.endswith("_bed"):
+        color = base[: -len("_bed")]
+        if color in DYE_COLORS:
+            return {
+                "type": "minecraft:composite",
+                "models": [
+                    {"type": "minecraft:model", "model": f"minecraft:block/{color}_bed_head"},
+                    {
+                        "type": "minecraft:model",
+                        "model": f"minecraft:block/{color}_bed_foot",
+                        "transformation": _SPECIAL_TRANSFORMS["bed_foot"],
+                    },
+                ],
+            }
+
+    if base in HEAD_KINDS:
+        model_type, kind = HEAD_KINDS[base]
+        model: dict[str, str] = {"type": f"minecraft:{model_type}"}
+        if kind is not None:
+            model["kind"] = kind
+        return {
+            "type": "minecraft:special",
+            "base": (
+                "minecraft:item/dragon_head" if base == "dragon_head"
+                else "minecraft:item/template_skull"
+            ),
+            "model": model,
+            "transformation": _SPECIAL_TRANSFORMS["head"],
+        }
+
+    if base == "conduit":
+        return {
+            "type": "minecraft:special",
+            "base": "minecraft:item/conduit",
+            "model": {"type": "minecraft:conduit"},
+            "transformation": _SPECIAL_TRANSFORMS["conduit"],
+        }
+
+    if base == "decorated_pot":
+        return {
+            "type": "minecraft:special",
+            "base": "minecraft:item/decorated_pot",
+            "model": {"type": "minecraft:decorated_pot"},
+        }
+
+    return None
+
 
 OVERLAY_DIRS = (
     "overlay_1_21_6_plus",
@@ -542,18 +701,36 @@ def ask_resource_dir(pack: Pack, ns: str) -> str:
         print(f"  [!] 子目录{err}：只能用小写字母 / 数字 / . _ - 并用 / 分层（q 退出）")
 
 
-def block_id_problem(base: str) -> str | None:
+def is_special_block(base: str) -> bool:
+    return base in SPECIAL_BLOCKS or any(base.endswith(suffix) for suffix in SPECIAL_SUFFIXES)
+
+
+def base_id_problem(base: str, kind: str) -> str | None:
     if not BLOCK_ID_RE.match(base):
         return "只能含小写字母 / 数字 / 下划线，且以字母开头"
-    if base in SPECIAL_BLOCKS or any(base.endswith(suffix) for suffix in SPECIAL_SUFFIXES):
-        return "该方块在 26.x 使用 minecraft:special 模型，不能自动生成 block/<id> tail；请换普通方块基底"
+    if kind == "block" and is_special_block(base):
+        return "该方块在 26.x 使用 special 模型；请选择 special 类型或换普通方块基底"
+    if kind == "special" and special_tail(base) is None:
+        return "没有内置 special 模板；支持：箱子 / 潜影盒 / 旗帜 / 床 / 头颅 / conduit / 装饰陶罐"
     return None
 
 
-def ask_block_id() -> str:
+def choose_base_kind() -> str:
+    rows = [f"{k:8} {KIND_LABELS[k]}" for k in BASE_KINDS]
+    print_menu("\n选择原版基底类型：", rows)
+    answer = ask("选择序号或类型名（回车使用 block，q 退出）: ", default="block")
+    if answer.isdigit() and 1 <= int(answer) <= len(BASE_KINDS):
+        return BASE_KINDS[int(answer) - 1]
+    if answer.lower() in BASE_KINDS:
+        return answer.lower()
+    print("  [!] 无效选择，使用默认 block")
+    return "block"
+
+
+def ask_block_id(kind: str) -> str:
     while True:
-        base = ask("\n原版方块 id（如 dispenser / blast_furnace / chiseled_bookshelf）: ").strip()
-        problem = block_id_problem(base)
+        base = ask("\n原版基底 id（如 dispenser / black_shulker_box / player_head）: ").strip()
+        problem = base_id_problem(base, kind)
         if problem is None:
             return base
         print(f"  [!] {problem}")
@@ -566,7 +743,90 @@ def normalize_tail_ref(raw: str) -> str:
     return text.strip("/")
 
 
-def ensure_base_manifest(pack: Pack, base: str, tail_ref: str) -> bool:
+def find_vanilla_jar(pack: Pack, explicit: str | None) -> Path | None:
+    """定位原版客户端 jar：优先 --jar，其次在版本目录与父级自动查找。"""
+    if explicit:
+        path = Path(explicit).expanduser()
+        if not path.is_file():
+            raise SystemExit(f"[x] --jar 指定的文件不存在：{path}")
+        return path
+
+    roots = [pack.root.parent, pack.root.parent.parent, pack.root]
+    for root in roots:
+        if not root.is_dir():
+            continue
+        candidates = [
+            p for p in root.glob("*.jar")
+            if "sources" not in p.name.lower() and "natives" not in p.name.lower()
+        ]
+        candidates.sort(key=lambda p: (p.stem != root.name, len(p.name)))
+        for jar in candidates:
+            try:
+                with zipfile.ZipFile(jar) as zf:
+                    if "assets/minecraft/items/clock.json" in zf.namelist():
+                        return jar
+            except (OSError, zipfile.BadZipFile):
+                continue
+    return None
+
+
+def vanilla_tail(base: str, jar_path: Path | None) -> dict:
+    """从原版 jar 的 items/<base>.json 提取完整 model 节点作为 tail。"""
+    if jar_path is None:
+        raise SystemExit(
+            "[x] vanilla 类型需要原版客户端 jar，未能自动定位。\n"
+            "    请用 --jar <客户端.jar> 显式指定。"
+        )
+    member = f"assets/minecraft/items/{base}.json"
+    try:
+        with zipfile.ZipFile(jar_path) as zf:
+            if member not in zf.namelist():
+                raise SystemExit(f"[x] jar 中找不到 {member}，无法提取原版定义")
+            doc = json.loads(zf.read(member).decode("utf-8"))
+    except (OSError, zipfile.BadZipFile, json.JSONDecodeError, UnicodeDecodeError) as exc:
+        raise SystemExit(f"[x] 读取原版 jar 失败：{exc}")
+    model = doc.get("model")
+    if not isinstance(model, dict):
+        raise SystemExit(f"[x] {member} 缺少合法的 model 节点")
+    return model
+
+
+def build_tail(base: str, kind: str, custom_tail: str | None, jar_path: Path | None = None) -> dict:
+    """按基底类型构造 tail 节点，支持多种模型类型。"""
+    if kind == "vanilla":
+        return vanilla_tail(base, jar_path)
+
+    if kind == "special":
+        tail = special_tail(base)
+        if tail is None:
+            raise SystemExit(f"[x] {base} 没有内置 special 模板，请换基底或改用 custom 类型")
+        return tail
+
+    if custom_tail:
+        ref = normalize_tail_ref(custom_tail)
+    elif kind == "item":
+        ref = f"item/{base}"
+    else:
+        ref = TAIL_OVERRIDES.get(base, f"block/{base}")
+
+    problem = ref_problem(f"minecraft:{ref}")
+    if problem is not None:
+        raise SystemExit(f"[x] tail 模型引用不合法：{problem}")
+    return {"type": "model", "model": ref}
+
+
+def tail_label(tail: dict) -> str:
+    """给日志用的简短 tail 描述。"""
+    model = tail.get("model")
+    if isinstance(model, str):
+        return model
+    kind = str(tail.get("type", "unknown"))
+    if isinstance(model, dict):
+        return f"{kind}/{model.get('type', '')}"
+    return kind
+
+
+def ensure_base_manifest(pack: Pack, base: str, tail: dict) -> bool:
     """确保基底清单存在；返回 True 表示本次新建了清单。"""
     path = pack.manifest_path(base)
     if path.exists():
@@ -577,14 +837,14 @@ def ensure_base_manifest(pack: Pack, base: str, tail_ref: str) -> bool:
                 "请换一个 generated:true 的基底。"
             )
         if not isinstance(manifest.get("tail"), dict):
-            manifest["tail"] = {"type": "model", "model": tail_ref}
+            manifest["tail"] = tail
             pack.save_manifest(base, manifest)
         return False
     manifest = {
         "base": base,
         "generated": True,
         "entries": [],
-        "tail": {"type": "model", "model": tail_ref},
+        "tail": tail,
     }
     pack.save_manifest(base, manifest)
     return True
@@ -722,13 +982,20 @@ def main(argv: list[str] | None = None) -> int:
             "示例:\n"
             "  python tools/add_block_texture.py\n"
             "  python tools/add_block_texture.py --base dispenser --addon slimefun --dir slimefun/items\n"
+            "  python tools/add_block_texture.py --base black_shulker_box --kind special --addon slimefun\n"
+            "  python tools/add_block_texture.py --base hopper --kind item --addon slimefun\n"
+            "  python tools/add_block_texture.py --base clock --kind vanilla --addon slimefun\n"
+            "  python tools/add_block_texture.py --base firework_star --kind vanilla --addon slimefun\n"
             "  python tools/add_block_texture.py --base piston --tail block/piston_inventory --addon slimefun\n"
         ),
     )
-    parser.add_argument("--base", help="原版方块 id，如 dispenser / blast_furnace")
+    parser.add_argument("--base", help="原版基底 id，如 dispenser / black_shulker_box / player_head")
+    parser.add_argument("--kind", choices=BASE_KINDS,
+                        help="原版基底类型（默认 block）；交互模式下会询问")
     parser.add_argument("--addon", help="附属命名空间（跳过交互选择）")
     parser.add_argument("--dir", dest="resource_dir", help="新条目资源子目录，如 slimefun/items")
-    parser.add_argument("--tail", help="基底 tail 模型引用，默认 block/<base>；可覆盖少数例外")
+    parser.add_argument("--tail", help="自定义 tail 模型引用；可覆盖 block/item 类型的默认路径")
+    parser.add_argument("--jar", help="原版客户端 jar 路径（--kind vanilla 用；默认自动查找版本目录）")
     parser.add_argument("--no-pause", action="store_true", help="结束后不停留（自动化/脚本调用）")
     args = parser.parse_args(argv)
 
@@ -759,19 +1026,21 @@ def main(argv: list[str] | None = None) -> int:
     if ns not in pack.addons():
         raise SystemExit(f"[x] 无此附属: {ns}（可选: {', '.join(pack.addons())}）")
 
-    base = args.base or ask_block_id()
-    problem = block_id_problem(base)
+    kind = args.kind or choose_base_kind()
+    base = args.base or ask_block_id(kind)
+    problem = base_id_problem(base, kind)
     if problem is not None:
-        raise SystemExit(f"[x] 原版方块 id {base!r} 不可用：{problem}")
+        raise SystemExit(f"[x] 原版基底 id {base!r} 不可用：{problem}")
 
-    tail_ref = normalize_tail_ref(args.tail or TAIL_OVERRIDES.get(base, f"block/{base}"))
-    problem = ref_problem(f"minecraft:{tail_ref}")
-    if problem is not None:
-        raise SystemExit(f"[x] --tail 模型引用不合法：{problem}（示例: block/{base}）")
+    jar_path = find_vanilla_jar(pack, args.jar) if kind == "vanilla" else None
+    if kind == "vanilla" and jar_path is not None:
+        print(f"  原版 jar: {jar_path}")
+    tail = build_tail(base, kind, args.tail, jar_path)
+    tail_desc = tail_label(tail)
 
-    created_manifest = ensure_base_manifest(pack, base, tail_ref)
+    created_manifest = ensure_base_manifest(pack, base, tail)
     if created_manifest:
-        print(f"\n[新建基底] data/itemdefs/{base}.json（tail = {tail_ref}）")
+        print(f"\n[新建基底] data/itemdefs/{base}.json（类型 {kind}，tail = {tail_desc}）")
 
     manifest = pack.load_manifest(base)
     existing_ids = {e.get("id") for e in manifest_entries(manifest)}
@@ -790,7 +1059,7 @@ def main(argv: list[str] | None = None) -> int:
         resource_dir = default_resource_dir(pack, ns)
 
     print(
-        f"\n执行生成 -> 附属 {ns} / 方块基底 {base} / tail {tail_ref} / 子目录 {resource_dir}"
+        f"\n执行生成 -> 附属 {ns} / 原版基底 {base} ({kind}) / tail {tail_desc} / 子目录 {resource_dir}"
     )
     report = Report()
     atlas_refs: list[str] = []

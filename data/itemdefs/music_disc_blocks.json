@@ -1,0 +1,14 @@
+{
+  "base": "music_disc_blocks",
+  "generated": true,
+  "entries": [
+    {
+      "id": "NTW_EXPANSION_CELL_4",
+      "model": "networks:expansion_cell/ntw_expansion_cell_4"
+    }
+  ],
+  "tail": {
+    "type": "model",
+    "model": "item/music_disc_blocks"
+  }
+}

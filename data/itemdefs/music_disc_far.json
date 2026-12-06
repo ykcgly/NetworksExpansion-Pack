@@ -1,0 +1,14 @@
+{
+  "base": "music_disc_far",
+  "generated": true,
+  "entries": [
+    {
+      "id": "NTW_EXPANSION_CELL_6",
+      "model": "networks:expansion_cell/ntw_expansion_cell_6"
+    }
+  ],
+  "tail": {
+    "type": "model",
+    "model": "item/music_disc_far"
+  }
+}

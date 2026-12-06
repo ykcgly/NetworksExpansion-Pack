@@ -1,0 +1,14 @@
+{
+  "base": "music_disc_ward",
+  "generated": true,
+  "entries": [
+    {
+      "id": "NTW_EXPANSION_CELL_11",
+      "model": "networks:expansion_cell/ntw_expansion_cell_11"
+    }
+  ],
+  "tail": {
+    "type": "model",
+    "model": "item/music_disc_ward"
+  }
+}

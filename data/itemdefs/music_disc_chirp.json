@@ -1,0 +1,14 @@
+{
+  "base": "music_disc_chirp",
+  "generated": true,
+  "entries": [
+    {
+      "id": "NTW_EXPANSION_CELL_5",
+      "model": "networks:expansion_cell/ntw_expansion_cell_5"
+    }
+  ],
+  "tail": {
+    "type": "model",
+    "model": "item/music_disc_chirp"
+  }
+}
