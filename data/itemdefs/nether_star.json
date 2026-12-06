@@ -1,0 +1,18 @@
+{
+  "base": "nether_star",
+  "generated": true,
+  "entries": [
+    {
+      "id": "NTW_OPTIC_STAR",
+      "model": "networks:network_item/ntw_optic_star"
+    },
+    {
+      "id": "NTW_RADIOACTIVE_OPTIC_STAR",
+      "model": "networks:network_item/ntw_radioactive_optic_star"
+    }
+  ],
+  "tail": {
+    "type": "model",
+    "model": "item/nether_star"
+  }
+}
