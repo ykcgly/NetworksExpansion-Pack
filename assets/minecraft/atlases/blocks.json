@@ -77,7 +77,6 @@
     {"type":"single","resource":"networks:network_item/ntw_expansion_info_tool"},
     {"type":"single","resource":"networks:network_item/ntw_expansion_status_viewer"},
     {"type":"single","resource":"networks:network_item/ntw_expansion_chain_module_multi_direction"},
-    {"type":"single","resource":"networks:network_item/ntw_expansion_rune_collect"},
     {"type":"single","resource":"networks:network_item/ntw_expansion_chain_module_range"},
     {"type":"single","resource":"networks:network_item/ntw_expansion_chain_module_capacity"},
     {"type":"single","resource":"networks:network_item/ntw_expansion_chain_module_mode"},
